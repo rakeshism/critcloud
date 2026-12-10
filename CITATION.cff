@@ -8,8 +8,10 @@ authors:
     given-names: Binita
   - family-names: Kumar
     given-names: Rakesh Ranjan
- - family-names: Bakro
-    given-names: Mhamad
   - family-names: Muduli
     given-names: Debendra
-version: "2.0"
+  - family-names: Tomar
+    given-names: Abhinav
+version: "1.3"
+license: MIT
+repository-code: "https://github.com/rakeshism/critcloud"

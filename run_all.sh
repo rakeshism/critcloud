@@ -13,6 +13,9 @@ python exp_normalization.py         # N1-N3
 python check_rie_theory.py          # R1
 python exp_uncertainty.py           # U1-U3 (bootstrap / Wilson CIs)
 python exp_reviewer_sensitivity.py  # V1-V6 (preference design, SLA and concave utility; ~6 min on 2 cores)
+python exp_shrinkage_theory.py . results   # S1_shrinkage_* (theory check, ~20 min)
 python make_latex_tables.py
+python make_tab_theory.py results/S1_shrinkage_theory_check.csv results
 python make_figures.py
+python make_figs.py results results figures
 python verify_checksums.py          # compares results/*.csv with CHECKSUMS.sha256

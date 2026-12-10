@@ -1,9 +1,9 @@
 """
-Shrinkage theory check (new experiment for the FGCS version).
+Shrinkage theory check (Section 4.3, Section 5.5 and Tables 13-14 of the paper).
 
 For every simulated problem we hold the data and the user's true priorities fixed
 and redraw the user's noisy BWM answers R times. This gives, per problem:
-  w_ref : reference weights = best-linear oracle (Eq. 38 of the paper)
+  w_ref : reference weights = best-linear oracle (Eq. 39 of the paper)
   mbar  : mean of the user's BWM weight vectors over the R redraws
   v     : judgement variance  E||w_BWM - mbar||^2
   beta  : user bias           mbar - w_ref
@@ -14,7 +14,8 @@ Proposition (shrinkage) predicts
 We compare the cell-level argmin of the predicted MSE curve with the alpha that
 maximises the mean Kendall tau to the true ranking (same problems, same redraws).
 
-Usage: python -I exp_shrinkage_theory.py <path-to-critcloud-repo> <out-dir>
+Usage (from the repository folder): python exp_shrinkage_theory.py . results
+Paper settings: 300 problems per cell, R = 20 repeated BWM answer sets, seed 2027 (about 20 minutes).
 """
 import sys, os, time
 sys.path.insert(0, sys.argv[1])
@@ -26,7 +27,7 @@ from simulator import STRUCTURES, bwm_vectors_from_pref
 OUT = sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 ALPHAS = np.round(np.arange(0, 1.0001, 0.1), 1)
 FINE = np.linspace(0, 1, 101)
-R = int(os.environ.get("R", 20)); PROBS = int(os.environ.get("PROBS", 200))
+R = int(os.environ.get("R", 20)); PROBS = int(os.environ.get("PROBS", 300))
 
 
 def problem(rng, structure, sigma, pref_mode="per_criterion", m=40, rho=0.9):

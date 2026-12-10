@@ -17,7 +17,10 @@
 | `check_rie_theory.py` | Numerical check of the RIE propositions; RIE = ½(1−HHI) × WMR table → `results/R1` |
 | `exp_uncertainty.py` | Bootstrap 95% CIs of paired Δτ and Wilson CIs of stability rates → `results/U1–U3` |
 | `exp_reviewer_sensitivity.py` | Preference design (per criterion vs split) × utility model (linear, hard SLA, concave), 43,200 problems → `results/V1–V6` |
+| `exp_shrinkage_theory.py` | Shrinkage theory check: 14 cells × 300 problems × 20 repeated BWM answer sets, TOPSIS and SAW (Section 4.3, Tables 13–14) → `results/S1_shrinkage_theory_check.csv`, `results/S1_shrinkage_curves.csv` |
+| `make_tab_theory.py` | LaTeX tables for the shrinkage theory check (Tables 13–14) |
 | `make_latex_tables.py`, `make_figures.py` | Build every table and figure of the paper from `results/` |
+| `make_figs.py` | Colour versions of all figures of the paper, including the theory-check figure (Fig. 7) |
 | `run_all.sh` | Runs everything in paper order, then checks checksums |
 | `requirements.txt`, `Dockerfile` | Pinned environment (Python 3.13.16, NumPy 2.5.3, SciPy 1.18.1, pandas 3.0.5, Matplotlib 3.11.2) |
 | `CHECKSUMS.sha256`, `verify_checksums.py` | SHA-256 of every published result CSV and a script to compare a rerun |
@@ -29,7 +32,7 @@
 
 ```bash
 pip install -r requirements.txt     # or: docker build -t critcloud . && docker run --rm -v "$PWD":/w critcloud
-bash run_all.sh                     # about 15 minutes in total
+bash run_all.sh                     # about 35 minutes in total
 ```
 
 ## Data
@@ -45,16 +48,16 @@ pinned environment above; `python verify_checksums.py` reports which result file
 With other library versions small numerical differences are possible, for example in the last decimal places of floating-point
 results.
 
-## Corrections relative to the original notebooks
+## Corrections relative to the original exploratory notebooks
 
-1. **BWM weights.** The paper's Table 6 BWM column is not the LP solution of the stated A_B/A_W vectors. Correct weights: RT 0.2579, Ava 0.1517, TP 0.0265, Suc 0.0986, Rel 0.0607, Com 0.1011, BP 0.1517, Lat 0.0759, Doc 0.0759 (ξ* = 0.0455). Input-based CR = 0.214, which is **below** the Liang et al. (2020) threshold of 0.3657 for a_BW = 8, n = 9 (acceptable). However, the vectors contain 4 ordinal conflicts (Suc–Rel, Suc–Doc, Rel–Lat, Rel–Doc); `bwm_revision_options.py` proposes minimal fixes.
+1. **BWM weights.** The BWM column of the original notebook is not the LP solution of the stated A_B/A_W vectors. Correct weights: RT 0.2579, Ava 0.1517, TP 0.0265, Suc 0.0986, Rel 0.0607, Com 0.1011, BP 0.1517, Lat 0.0759, Doc 0.0759 (ξ* = 0.0455). Input-based CR = 0.214, which is **below** the Liang et al. (2020) threshold of 0.3657 for a_BW = 8, n = 9 (acceptable). However, the vectors contain 4 ordinal conflicts (Suc–Rel, Suc–Doc, Rel–Lat, Rel–Doc); `bwm_revision_options.py` proposes minimal fixes.
 2. **OPTCLOUD eigenvector signs.** `numpy.linalg.eigh` returns eigenvectors with arbitrary sign. On the same 40-provider sample, τ ranges from −0.80 to +0.80 over the 32 possible sign patterns; the notebook's 0.582 was one machine-specific draw. The sign-fixed version is deterministic (τ = 0.70 on n = 40; 0.755 on the full data).
 3. **CRITIC weights** now always come from the full dataset, as the paper states.
 4. **Rank reversal** is now the share of provider pairs whose order flips, tested for removal, addition of a new provider and addition of a duplicate.
 5. **Friedman on closeness coefficients removed.** It compared score magnitudes, not quality. Friedman/Wilcoxon are now run on accuracy against the true ranking.
 6. **Dataset size** is 2,500 (not 2,507).
 
-## Added comparison methods (Reviewer 1)
+## Added comparison methods
 
 CRITIC-AHP (multiplicative), CRITIC-DEMATEL (data-driven DEMATEL from |correlation|, since QWS has no expert influence matrix), game-theory combination of CRITIC and BWM, and BWM + Mahalanobis-TOPSIS. On QWS, the AHP matrix is built from the same preferences as BWM; in the simulation, the user answers all 36 AHP questions with independent errors.
 
