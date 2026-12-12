@@ -1,4 +1,4 @@
-New experiment for the FGCS version (Section 4.3, Section 5.5, Tables 11-12).
+New experiment (Section 4.3, Section 5.5, Tables 11-12).
 Run from outside the critcloud repo folder:
   python -I exp_shrinkage_theory.py <path-to-critcloud-repo> results
   python make_tab_theory.py results/S1_shrinkage_theory_check.csv <tables-folder>
