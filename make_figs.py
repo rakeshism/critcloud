@@ -1,4 +1,4 @@
-"""Colour figures for the FGCS version. Reads the repo result CSVs and the new theory-check CSVs.
+"""Colour figures of the paper. Reads the repo result CSVs and the new theory-check CSVs.
 Usage: python make_figs.py <repo-results-dir> <theory-results-dir> <out-dir>"""
 import sys, os
 import numpy as np
